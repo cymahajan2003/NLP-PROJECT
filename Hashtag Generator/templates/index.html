@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Caption Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Image Caption Generator</h1>
+        <p>Upload an image and get engaging captions + hashtags!</p>
+        
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="image">Upload Image:</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="context">Additional Context (optional):</label>
+                <textarea id="context" name="context" placeholder="E.g., 'beach vacation', 'birthday party', 'product photo'..."></textarea>
+            </div>
+            
+            <button type="submit" id="generateBtn">Generate Caption</button>
+        </form>
+        
+        <div id="loading" class="loading hidden">
+            <p>Generating caption... This may take a few seconds.</p>
+        </div>
+        
+        <div id="results" class="results hidden">
+            <h2>Generated Content</h2>
+            <div class="result-section">
+                <h3>Image Description:</h3>
+                <p id="description"></p>
+            </div>
+            <div class="result-section">
+                <h3>Engaging Caption:</h3>
+                <p id="caption"></p>
+            </div>
+            <div class="result-section">
+                <h3>Hashtags:</h3>
+                <p id="hashtags"></p>
+            </div>
+            <button id="copyBtn" class="copy-btn">Copy to Clipboard</button>
+        </div>
+        
+        <div id="error" class="error hidden">
+            <p>An error occurred. Please try again.</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
